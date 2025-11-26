@@ -57,3 +57,6 @@ const observer = new IntersectionObserver(entries => {
 
 
  // link animation me sabko 1 me ek dusre ke upar rakh denge fir down scroll karte time ek ek karke nikalta jayega fir scroll up ke time ek-ek karke ek me sametata jayega. 
+ // hover and click animation 
+ // theme mode correction 
+ // add h1 me color animation ya paragraph me color animation
