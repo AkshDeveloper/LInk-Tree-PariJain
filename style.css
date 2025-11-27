@@ -90,7 +90,7 @@ p {
   right: 15px;
   transition: all 0.3s linear;
   z-index: 100;
-  background-color: #21b1ff;
+  background-color: #0499e9;
   height: 1.5rem;
   width: 2.5rem;
   border-radius: 15px;
@@ -141,7 +141,7 @@ p {
   --angle : 0deg;
 }
 
-.image::after, .image::before {
+.image::after, .image:before{
   content: "";
   position: absolute;
   top: 50%;
@@ -149,14 +149,14 @@ p {
   translate: -50% -50%;
   height: 100%;
   width: 100%;
-  background-image: conic-gradient( from var(--angle), transparent 70%, #E1306C);
+  background-image: conic-gradient( from var(--angle), transparent 70%, #21b1ff);
   padding: 3px;
   border-radius: 20px;
   z-index: -1;
   animation: spin 4s linear infinite;
 }
 
-.image::before {
+.image::before{
   filter: blur(10px);
 }
 
@@ -188,13 +188,20 @@ p {
   z-index: 100;
 }
 
-#description h1 {
-  color: var(--clr-accent);
+.heading {
+  position: relative;
   font-family: var(--font-heading);
   font-size: 3rem;
   margin: 0.5rem 0;
-  -webkit-text-stroke: 0.5px #000;
+  color: transparent;
+  background: linear-gradient(to right, #a7c6ed,  #0399eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transform: translate(0, 10px);
+  transition: all 0.7s ease-in-out;
 }
+
 
 #description span{
   color: #9D7CE3;
@@ -213,13 +220,17 @@ p {
 }
 
 #social-links h3 {
+  position: relative;
   text-decoration: underline;
   text-underline-offset: 10px;
   text-decoration-color: var(--clr-primary);
   margin-bottom: 1rem;
+  color: var(--clr-text);
+
 }
 
 .link {
+  position: relative;
   height: 50px;
   width: 75%;
   display: flex;
@@ -232,9 +243,42 @@ p {
   opacity: 0;
   transform: translate(0, 10px);
   transition: all 0.7s ease-in-out;
+  z-index: 11;
+  overflow: hidden;
+  text-shadow: 2px 2px 2px rgba(22, 22, 22, 0.5);
+
 }
 
-.link.linkShow {
+/* From Uiverse.io by vikiWayne */ 
+
+.link:hover {
+  color: var(--clr-text);
+  text-shadow: 2px 2px 4px rgba(22, 22, 22, 0.7);
+  transform: scale(1.1);
+  outline: 2px solid #21b1ff;
+  box-shadow: 4px 5px 17px -4px #268391;
+  transform: translate(0, -5px);
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  left: -50px;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background-color: #21b1ff;
+  transform: skewX(45deg);
+  z-index: -1;
+  transition: width 1000ms;
+}
+
+.link:hover::before {
+  width: 250%;
+}
+
+
+.linkShow {
    opacity: 1;
    transform: translate(0, 0);
 }

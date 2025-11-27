@@ -55,8 +55,8 @@ const observer = new IntersectionObserver(entries => {
 });
  socialLinks.forEach(links =>  observer.observe(links));
 
+ const h1 = document.querySelector(".heading");
 
- // link animation me sabko 1 me ek dusre ke upar rakh denge fir down scroll karte time ek ek karke nikalta jayega fir scroll up ke time ek-ek karke ek me sametata jayega. 
- // hover and click animation 
- // theme mode correction 
- // add h1 me color animation ya paragraph me color animation
+ window.addEventListener("load", () => {
+    h1.classList.toggle("linkShow");
+ })
